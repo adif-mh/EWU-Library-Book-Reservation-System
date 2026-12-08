@@ -125,7 +125,7 @@ layout_header('My loans', 'my-loans.php');
                   <span class="badge <?= $row['fine_status'] === 'Paid' ? 'ok' : 'bad' ?> badge-dot">
                     <?= escape_html(money($row['fine_amount'])) ?> · <?= escape_html($row['fine_status']) ?>
                   </span>
-                <?php else: ?>—<?php endif; ?>
+                <?php else: ?>-<?php endif; ?>
               </td>
             </tr>
           <?php endforeach; ?>

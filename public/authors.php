@@ -14,7 +14,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $postedAction = post_value('action');
     try {
         $name = post_value('full_name');
-        if ($name === '' || mb_strlen($name) > 120) {
+        if ($postedAction !== 'delete' && ($name === '' || mb_strlen($name) > 120)) {
             throw new InvalidArgumentException('Author name is required (max 120 characters).');
         }
 

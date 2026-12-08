@@ -168,15 +168,15 @@ layout_header('Users', 'users.php', '', $actions);
             <td><span class="badge neutral"><?= escape_html($row['role']) ?></span></td>
             <td>
               <?php if ($row['role'] === 'Librarian'): ?>
-                <span class="badge neutral">—</span>
+                <span class="badge neutral">-</span>
               <?php elseif ($membership === 'Paid'): ?>
                 <button type="button" class="badge ok badge-dot"
                         data-dialog-open="membershipViewDialog"
                         data-name="<?= escape_html($row['full_name']) ?>"
                         data-amount="<?= escape_html(money($row['fee_amount'])) ?>"
-                        data-method="<?= escape_html($row['payment_method'] ?? '—') ?>"
-                        data-txn="<?= escape_html($row['transaction_id'] ?? '—') ?>"
-                        data-paid="<?= escape_html($row['paid_at'] ?? '—') ?>">
+                        data-method="<?= escape_html($row['payment_method'] ?? '-') ?>"
+                        data-txn="<?= escape_html($row['transaction_id'] ?? '-') ?>"
+                        data-paid="<?= escape_html($row['paid_at'] ?? '-') ?>">
                   Paid
                 </button>
               <?php else: ?>

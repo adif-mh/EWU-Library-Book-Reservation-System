@@ -117,7 +117,7 @@ layout_header('Catalog', 'catalog.php', '', $actions);
                       data-authors="<?= escape_html($authors) ?>"
                       data-isbn="<?= escape_html($book['isbn']) ?>"
                       data-category="<?= escape_html($book['category_name']) ?>"
-                      data-year="<?= escape_html($book['published_year'] ?? '—') ?>"
+                      data-year="<?= escape_html($book['published_year'] ?? '-') ?>"
                       data-availability="<?= escape_html($availability) ?>"
                       aria-label="Details for <?= escape_html($book['title']) ?>" title="Details">
                 <?= icon('eye') ?>
@@ -134,7 +134,7 @@ layout_header('Catalog', 'catalog.php', '', $actions);
                         data-authors="<?= escape_html($authors) ?>"
                         data-isbn="<?= escape_html($book['isbn']) ?>"
                         data-category="<?= escape_html($book['category_name']) ?>"
-                        data-year="<?= escape_html($book['published_year'] ?? '—') ?>"
+                        data-year="<?= escape_html($book['published_year'] ?? '-') ?>"
                         data-availability="<?= escape_html($availability) ?>">
                   <?= icon('bookmark') ?><span>Reserve</span>
                 </button>

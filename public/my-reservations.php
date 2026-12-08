@@ -94,7 +94,7 @@ layout_header('My reservations', 'my-reservations.php');
                   <?php if ((float) $row['fine_amount'] > 0): ?>
                     <span class="badge <?= $row['fine_status'] === 'Paid' ? 'ok' : 'bad' ?> badge-dot"><?= escape_html(money($row['fine_amount'])) ?></span>
                   <?php endif; ?>
-                <?php else: ?>—<?php endif; ?>
+                <?php else: ?>-<?php endif; ?>
               </td>
               <td>
                 <div class="row-actions">

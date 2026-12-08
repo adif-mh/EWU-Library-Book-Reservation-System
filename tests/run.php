@@ -301,5 +301,13 @@ in_transaction(function (): void {
     }, 'active loan cannot be edited');
 });
 
+// T23 a return date in the future is rejected
+in_transaction(function (): void {
+    $borrow = issue(reserve(paid_student(), book_with_stock()));
+    expect_error('T23 future return date rejected', function () use ($borrow): void {
+        db_call('CALL sp_return_book(?, CURDATE() + INTERVAL 1 DAY, @fine)', [$borrow]);
+    }, 'cannot be in the future');
+});
+
 echo "\n$passed passed, $failed failed\n";
 exit($failed === 0 ? 0 : 1);

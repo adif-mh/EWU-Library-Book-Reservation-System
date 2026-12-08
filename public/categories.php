@@ -36,10 +36,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $dept = strtoupper(post_value('department_code'));
         $parent = (int) post_value('parent_category_id');
 
-        if ($name === '' || mb_strlen($name) > 100) {
+        if ($postedAction !== 'delete' && ($name === '' || mb_strlen($name) > 100)) {
             throw new InvalidArgumentException('Category name is required (max 100 characters).');
         }
-        if (preg_match('/^[A-Z]{2,15}$/', $dept) !== 1) {
+        if ($postedAction !== 'delete' && preg_match('/^[A-Z]{2,15}$/', $dept) !== 1) {
             throw new InvalidArgumentException('Department code must be 2-15 letters, e.g. CSE.');
         }
 
@@ -141,7 +141,7 @@ layout_header('Categories', 'categories.php', '', $actions);
             <td class="num"><?= (int) $category['category_id'] ?></td>
             <td class="cell-title"><?= escape_html($category['category_name']) ?></td>
             <td><span class="badge neutral"><?= escape_html($category['department_code']) ?></span></td>
-            <td><?= escape_html($category['parent_name'] ?? '—') ?></td>
+            <td><?= escape_html($category['parent_name'] ?? '-') ?></td>
             <td class="num"><?= (int) $category['books'] ?></td>
             <td>
               <div class="row-actions">

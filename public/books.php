@@ -40,15 +40,22 @@ function selected_author_ids(): array
     return post_int_array('author_ids');
 }
 
+// keeps the order and role of authors already linked; new ones go to the end
 function sync_book_authors(int $bookId, array $authorIds): void
 {
+    $roles = [];
+    foreach (db_all('SELECT author_id, role FROM Book_Authors WHERE book_id = ? ORDER BY author_order', [$bookId]) as $row) {
+        $roles[(int) $row['author_id']] = $row['role'];
+    }
+    $kept = array_values(array_intersect(array_keys($roles), $authorIds));
+    $ordered = array_merge($kept, array_values(array_diff($authorIds, $kept)));
+
     db_exec('DELETE FROM Book_Authors WHERE book_id = ?', [$bookId]);
-    $order = 1;
-    foreach ($authorIds as $authorId) {
+    foreach ($ordered as $index => $authorId) {
         db_exec(
             'INSERT INTO Book_Authors (book_id, author_id, author_order, role)
-             VALUES (?, ?, ?, "Author")',
-            [$bookId, $authorId, $order++]
+             VALUES (?, ?, ?, ?)',
+            [$bookId, $authorId, $index + 1, $roles[$authorId] ?? ($index === 0 ? 'Author' : 'Co-author')]
         );
     }
 }

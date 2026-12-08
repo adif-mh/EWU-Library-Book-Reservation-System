@@ -363,7 +363,7 @@
         var info = document.createElement('span');
         info.className = 'table-info';
         info.textContent = total
-          ? 'Showing ' + (start + 1) + '–' + Math.min(start + pageSize, total) + ' of ' + total
+          ? 'Showing ' + (start + 1) + '-' + Math.min(start + pageSize, total) + ' of ' + total
           : 'No rows';
         footer.appendChild(info);
         if (pages > 1) {
@@ -439,7 +439,7 @@
         var info = document.createElement('span');
         info.className = 'table-info';
         info.textContent = total
-          ? 'Showing ' + (start + 1) + '–' + Math.min(start + pageSize, total) + ' of ' + total
+          ? 'Showing ' + (start + 1) + '-' + Math.min(start + pageSize, total) + ' of ' + total
           : 'No books';
         footer.appendChild(info);
         if (pages > 1) {

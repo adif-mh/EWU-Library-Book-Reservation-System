@@ -256,7 +256,7 @@ BEGIN
                 SET MESSAGE_TEXT = 'Illegal reservation status transition';
         END IF;
     END IF;
-END$$
+END$$ 
 
 -- Issuing a book
 CREATE TRIGGER trg_borrow_bi
@@ -302,6 +302,9 @@ BEGIN
     IF NEW.return_date IS NOT NULL AND OLD.return_date IS NULL THEN
         IF NEW.return_date < OLD.issue_date THEN
             SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Return date cannot precede issue date';
+        END IF;
+        IF NEW.return_date > CURDATE() THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Return date cannot be in the future';
         END IF;
 
         SET NEW.fine_amount = GREATEST(DATEDIFF(NEW.return_date, OLD.due_date), 0) * 25.00;

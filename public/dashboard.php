@@ -159,7 +159,7 @@ if ($user['role'] === 'Librarian') {
         <?php if ($paid): ?>
           Paid (<?= escape_html(money($registration['fee_amount'])) ?>)
         <?php else: ?>
-          Unpaid (<?= escape_html(money($registration['fee_amount'])) ?>) — visit the library desk.
+          Unpaid (<?= escape_html(money($registration['fee_amount'])) ?>), visit the library desk.
         <?php endif; ?>
       </span>
     </div>

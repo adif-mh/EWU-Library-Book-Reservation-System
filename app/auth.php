@@ -64,11 +64,22 @@ function authenticated_user(): ?array
 
 function require_authenticated_user(): array
 {
-    if (authenticated_user() === null) {
+    $user = authenticated_user();
+    if ($user !== null) {
+        // re-read on every request so deactivation takes effect at once
+        $row = db_one('SELECT role, is_active FROM Users WHERE user_id = ?', [(int) $user['user_id']]);
+        if ($row === null || (int) $row['is_active'] !== 1) {
+            log_out();
+            $user = null;
+        } else {
+            $user['role'] = $_SESSION['user']['role'] = $row['role'];
+        }
+    }
+    if ($user === null) {
         header('Location: index.php');
         exit;
     }
-    return authenticated_user();
+    return $user;
 }
 
 function require_role(string $role): array

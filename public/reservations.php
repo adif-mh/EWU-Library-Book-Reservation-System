@@ -179,7 +179,7 @@ layout_header('Reservations', 'reservations.php');
               <?php if ($row['borrow_id'] !== null): ?>
                 #<?= (int) $row['borrow_id'] ?>,
                 <?= $row['return_date'] !== null ? 'returned ' . escape_html($row['return_date']) : 'due ' . escape_html($row['due_date']) ?>
-              <?php else: ?>—<?php endif; ?>
+              <?php else: ?>-<?php endif; ?>
             </td>
           </tr>
         <?php endforeach; ?>
