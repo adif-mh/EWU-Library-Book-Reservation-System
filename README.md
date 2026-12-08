@@ -139,3 +139,8 @@ never modified. Covers unique ISBN, stock/fine CHECKs, reservation limits,
 unpaid-fine blocks, double-issue prevention, fine math, SQL-injection
 resistance, password hashing, one-way fine settlement, stock restore on
 return, and immutability of reservation/loan identity.
+
+
+## Contributors
+- Legend Ishra
+- 
